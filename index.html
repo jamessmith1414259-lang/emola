@@ -40,7 +40,6 @@ body {
 }
 
 /* TOP BAR */
-
 .topbar {
     position: absolute;
     top: 1.1%;
@@ -69,7 +68,6 @@ body {
 }
 
 /* LOGO */
-
 .logo {
     position: absolute;
     top: 7.5%;
@@ -105,7 +103,6 @@ body {
 }
 
 /* LOGIN FORM */
-
 .login-form {
     position: absolute;
     top: clamp(260px, 24%, 390px);
@@ -120,19 +117,15 @@ body {
     height: 4.1vh;
     min-height: 48px;
     max-height: 64px;
-
     border: none;
     outline: none;
     border-radius: 50px;
-
     background: rgba(113, 63, 16, 0.62);
     color: white;
-
     text-align: center;
     font-size: 20px;
     padding: 0 15px;
-
-    margin-bottom: 24px;
+    margin-bottom: 20px;
 }
 
 .field::placeholder {
@@ -143,20 +136,27 @@ body {
     box-shadow: 0 0 0 2px rgba(255,255,255,0.4);
 }
 
-/* BUTTON */
+.error-msg {
+    display: none;
+    background: rgba(180, 20, 20, 0.85);
+    color: #fff;
+    font-size: 14px;
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
 
+/* BUTTON */
 .submit {
     width: 100%;
     height: 5.1vh;
     min-height: 60px;
     max-height: 80px;
-
     margin-top: 1px;
-
     background: white;
     border: none;
     border-radius: 50px;
-
     color: #171717;
     font-size: 24px;
     font-weight: bold;
@@ -164,10 +164,9 @@ body {
 }
 
 /* LINKS */
-
 .links {
     position: absolute;
-    top: 46%;
+    top: 49%;
     width: 100%;
     text-align: center;
 }
@@ -179,12 +178,10 @@ body {
 }
 
 /* BOTTOM ICONS */
-
 .bottom {
     position: absolute;
     bottom: 1.3%;
     width: 100%;
-
     display: flex;
     align-items: center;
     flex-direction: column;
@@ -200,11 +197,9 @@ body {
     height: 82px;
     border-radius: 50%;
     background: white;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     color: #bc8766;
 }
 
@@ -223,43 +218,15 @@ body {
 }
 
 /* SHORT SCREENS */
-
 @media (max-height: 750px) {
-
-    .logo {
-        top: 5%;
-    }
-
-    .logo svg {
-        width: 90px;
-        height: 85px;
-    }
-
-    .logo h1 {
-        font-size: 34px;
-        line-height: 36px;
-    }
-
-    .login-form {
-        top: clamp(225px, 33%, 260px);
-    }
-
-    .field {
-        margin-bottom: 15px;
-    }
-
-    .links {
-        top: 55%;
-    }
-
-    .circle {
-        width: 62px;
-        height: 62px;
-    }
-
-    .version {
-        margin-top: 12px;
-    }
+    .logo { top: 5%; }
+    .logo svg { width: 90px; height: 85px; }
+    .logo h1 { font-size: 34px; line-height: 36px; }
+    .login-form { top: clamp(225px, 33%, 260px); }
+    .field { margin-bottom: 14px; }
+    .links { top: 58%; }
+    .circle { width: 62px; height: 62px; }
+    .version { margin-top: 12px; }
 }
 </style>
 </head>
@@ -270,7 +237,6 @@ body {
 
     <div class="topbar">
         <span class="back">‹</span>
-
         <div class="language">
             <span class="flag">🇵🇹</span>
             <span>POR</span>
@@ -278,66 +244,36 @@ body {
     </div>
 
     <!-- LOGO -->
-
     <div class="logo">
-
-        <svg viewBox="0 0 150 130"
-             xmlns="http://w3.org">
-
-            <rect x="12" y="20" width="58" height="100"
-                  rx="9" fill="white"/>
-
-            <rect x="19" y="32" width="44" height="47"
-                  rx="2" fill="#d9862c"/>
-
+        <svg viewBox="0 0 150 130" xmlns="http://w3.org">
+            <rect x="12" y="20" width="58" height="100" rx="9" fill="white"/>
+            <rect x="19" y="32" width="44" height="47" rx="2" fill="#d9862c"/>
             <g fill="#d9862c">
                 <rect x="20" y="84" width="10" height="9" rx="2"/>
                 <rect x="36" y="84" width="10" height="9" rx="2"/>
                 <rect x="52" y="84" width="10" height="9" rx="2"/>
-
                 <rect x="20" y="99" width="10" height="9" rx="2"/>
                 <rect x="36" y="99" width="10" height="9" rx="2"/>
                 <rect x="52" y="99" width="10" height="9" rx="2"/>
             </g>
-
-            <rect x="34" y="24" width="15" height="3"
-                  rx="2" fill="#d9862c"/>
-
-            <path d="M31 11 Q39 1 47 11"
-                  stroke="white" stroke-width="3"
-                  fill="none"/>
-
-            <path d="M35 15 Q39 10 43 15"
-                  stroke="white" stroke-width="3"
-                  fill="none"/>
-
+            <rect x="34" y="24" width="15" height="3" rx="2" fill="#d9862c"/>
+            <path d="M31 11 Q39 1 47 11" stroke="white" stroke-width="3" fill="none"/>
+            <path d="M35 15 Q39 10 43 15" stroke="white" stroke-width="3" fill="none"/>
             <g transform="rotate(-25 100 65)">
-                <rect x="75" y="38" width="62" height="85"
-                      rx="3" fill="white"/>
-
-                <rect x="81" y="45" width="50" height="71"
-                      fill="#d9862c" opacity="0.15"/>
-
-                <text x="92" y="89"
-                      fill="#d9862c"
-                      font-size="24"
-                      font-weight="bold">$</text>
+                <rect x="75" y="38" width="62" height="85" rx="3" fill="white"/>
+                <rect x="81" y="45" width="50" height="71" fill="#d9862c" opacity="0.15"/>
+                <text x="92" y="89" fill="#d9862c" font-size="24" font-weight="bold">$</text>
             </g>
-
-            <path d="M55 53 L88 25 L106 46 L73 77 Z"
-                  fill="white"/>
-
+            <path d="M55 53 L88 25 L106 46 L73 77 Z" fill="white"/>
         </svg>
 
         <h1>e-Wallet</h1>
         <p>Meu cell, minha mola</p>
         <span class="demo-label">DEMO INTERFACE</span>
-
     </div>
 
     <!-- INPUT FIELDS -->
-
-    <form class="login-form" id="loginForm">
+    <form class="login-form" id="loginForm" novalidate>
 
         <input
             id="phoneInput"
@@ -346,10 +282,7 @@ body {
             placeholder="Digite o número de telefone"
             maxlength="9"
             inputmode="numeric"
-            pattern="^(86|87)[0-9]{7}$"
-            title="O número deve ter 9 dígitos e começar com 86 ou 87"
             autocomplete="off"
-            required
         >
 
         <input
@@ -360,8 +293,9 @@ body {
             maxlength="4"
             inputmode="numeric"
             autocomplete="off"
-            required
         >
+
+        <div id="errorMsg" class="error-msg"></div>
 
         <button class="submit" type="submit">
             ENTRAR
@@ -370,25 +304,20 @@ body {
     </form>
 
     <!-- LINKS -->
-
     <div class="links">
         <p>Esqueceu a senha</p>
         <p>Cadastrar-se</p>
     </div>
 
     <!-- BOTTOM ICONS -->
-
     <div class="bottom">
-
         <div class="bottom-icons">
-
             <div class="circle">
                 <svg viewBox="0 0 24 24">
                     <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
                     <circle cx="12" cy="10" r="2.5"/>
                 </svg>
             </div>
-
             <div class="circle">
                 <svg viewBox="0 0 24 24">
                     <path d="M12 7v14"/>
@@ -396,13 +325,8 @@ body {
                     <path d="M12 7c3-3 7-3 10-2v14c-4-1-7-1-10 2"/>
                 </svg>
             </div>
-
         </div>
-
-        <div class="version">
-            Versão 2.2.0
-        </div>
-
+        <div class="version">Versão 2.2.0</div>
     </div>
 
 </div>
@@ -410,47 +334,43 @@ body {
 <script>
 const phoneInput = document.getElementById("phoneInput");
 const pinInput = document.getElementById("pinInput");
+const errorMsg = document.getElementById("errorMsg");
 
-// Allow digits only and enforce max 9 characters as user types
+// Keep digits only and cap at 9 digits
 phoneInput.addEventListener("input", function() {
     this.value = this.value.replace(/\D/g, "").slice(0, 9);
-    this.setCustomValidity("");
+    errorMsg.style.display = "none";
 });
 
-// Allow digits only for PIN
+// Keep digits only and cap at 4 digits
 pinInput.addEventListener("input", function() {
     this.value = this.value.replace(/\D/g, "").slice(0, 4);
+    errorMsg.style.display = "none";
 });
 
-// Function 1: Save input values locally
-function saveValuesLocally() {
-    const demoData = {
-        phone: phoneInput.value,
-        pin: pinInput.value,
-        timestamp: new Date().toISOString()
-    };
-
-    localStorage.setItem("ewalletDemoData", JSON.stringify(demoData));
-}
-
-// Function 2: Redirect to next.html
-function redirectToNextPage() {
-    window.location.href = "next.html";
-}
-
-// Validate 9 digits starting with 86 or 87 before running functions
+// Validate on ENTRAR click
 document.getElementById("loginForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
-    const isValidPhone = /^(86|87)\d{7}$/.test(phoneInput.value);
-    if (!isValidPhone) {
-        phoneInput.setCustomValidity("O número deve ter 9 dígitos e começar com 86 ou 87 (ex: 862345678).");
-        phoneInput.reportValidity();
+    const phone = phoneInput.value.trim();
+    const pin = pinInput.value.trim();
+
+    if (!/^(86|87)\d{7}$/.test(phone)) {
+        errorMsg.textContent = "O número deve ter 9 dígitos e começar com 86 ou 87 (ex: 862345678).";
+        errorMsg.style.display = "block";
         return;
     }
 
-    saveValuesLocally();
-    redirectToNextPage();
+    if (pin.length !== 4) {
+        errorMsg.textContent = "Por favor, insira um PIN de 4 dígitos.";
+        errorMsg.style.display = "block";
+        return;
+    }
+
+    // function 1
+
+    // function 2: redirect to next.html
+    window.location.href = "next.html";
 });
 </script>
 
