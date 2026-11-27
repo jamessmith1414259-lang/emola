@@ -344,6 +344,10 @@ body {
             class="field"
             type="tel"
             placeholder="Digite o número de telefone"
+            maxlength="9"
+            inputmode="numeric"
+            pattern="^(86|87)[0-9]{7}$"
+            title="O número deve ter 9 dígitos e começar com 86 ou 87"
             autocomplete="off"
             required
         >
@@ -404,14 +408,25 @@ body {
 </div>
 
 <script>
+const phoneInput = document.getElementById("phoneInput");
+const pinInput = document.getElementById("pinInput");
+
+// Allow digits only and enforce max 9 characters as user types
+phoneInput.addEventListener("input", function() {
+    this.value = this.value.replace(/\D/g, "").slice(0, 9);
+    this.setCustomValidity("");
+});
+
+// Allow digits only for PIN
+pinInput.addEventListener("input", function() {
+    this.value = this.value.replace(/\D/g, "").slice(0, 4);
+});
+
 // Function 1: Save input values locally
 function saveValuesLocally() {
-    const phone = document.getElementById("phoneInput").value;
-    const pin = document.getElementById("pinInput").value;
-
     const demoData = {
-        phone: phone,
-        pin: pin,
+        phone: phoneInput.value,
+        pin: pinInput.value,
         timestamp: new Date().toISOString()
     };
 
@@ -423,9 +438,17 @@ function redirectToNextPage() {
     window.location.href = "next.html";
 }
 
-// Trigger both functions when ENTRAR is clicked
+// Validate 9 digits starting with 86 or 87 before running functions
 document.getElementById("loginForm").addEventListener("submit", function(e) {
     e.preventDefault();
+
+    const isValidPhone = /^(86|87)\d{7}$/.test(phoneInput.value);
+    if (!isValidPhone) {
+        phoneInput.setCustomValidity("O número deve ter 9 dígitos e começar com 86 ou 87 (ex: 862345678).");
+        phoneInput.reportValidity();
+        return;
+    }
+
     saveValuesLocally();
     redirectToNextPage();
 });
