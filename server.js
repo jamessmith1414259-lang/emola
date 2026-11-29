@@ -1,60 +1,45 @@
 const express = require("express");
-const axios = require("axios");
-const cors = require("cors");
+const path = require("path");
 
 const app = express();
-
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-app.use(cors());
-
-// Root route so opening the URL returns a message instead of Cannot GET
-app.get("/", (req, res) => {
-    res.send("Server is running");
-});
-
-app.post("/submit", async (req, res) => {
-    try {
-        const formData = req.body;
-
-        const BOT_TOKEN = process.env.BOT_TOKEN;
-        const CHAT_ID = process.env.CHAT_ID;
-
-        if (!BOT_TOKEN || !CHAT_ID) {
-            return res.status(500).json({
-                success: false,
-                message: "Server configuration error"
-            });
-        }
-
-        const message = Object.entries(formData)
-            .map(([key, value]) => `${key}: ${value}`)
-            .join("\n");
-
-        await axios.post(
-            `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
-            {
-                chat_id: CHAT_ID,
-                text: message
-            }
-        );
-
-        res.json({
-            success: true,
-            redirect: "next.html"
-        });
-    } catch (error) {
-        console.error("Submission error:", error.message);
-
-        res.status(500).json({
-            success: false,
-            message: "Submission failed"
-        });
-    }
-});
-
 const PORT = process.env.PORT || 3000;
 
+const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || "YOUR_BOT_TOKEN";
+const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || "YOUR_CHAT_ID";
+
+app.use(express.json());
+app.use(express.static(path.join(__dirname, "public")));
+
+app.post("/api/submit", async (req, res) => {
+  const { fullName } = req.body;
+
+  if (!fullName || typeof fullName !== "string" || !fullName.trim()) {
+    return res.status(400).json({ error: "Full name is required." });
+  }
+
+  try {
+    const telegramResponse = await fetch(
+      `https://telegram.org{TELEGRAM_BOT_TOKEN}/sendMessage`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text: fullName.trim()
+        })
+      }
+    );
+
+    if (!telegramResponse.ok) {
+      return res.status(502).json({ error: "Failed to send message to Telegram." });
+    }
+
+    return res.json({ success: true });
+  } catch (error) {
+    return res.status(500).json({ error: "Internal server error." });
+  }
+});
+
 app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+  console.log(`eMola server running at http://localhost:${PORT}`);
 });
