@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-MZ">
 <head>
@@ -27,15 +26,15 @@
       color: var(--ink);
       background: linear-gradient(
         145deg,
-        #fff4e9 0%,
-        #ffffff 58%,
-        #ffe6d1 100%
+        #f47b20 0%,
+        #ff9a4d 50%,
+        #d95f08 100%
       );
     }
 
     header {
-      background: var(--orange);
-      color: white;
+      background: #ffffff;
+      color: var(--orange);
       padding: 18px 22px;
       box-shadow: 0 3px 14px #00000018;
     }
@@ -61,7 +60,8 @@
 
     .tagline {
       font-size: 13px;
-      opacity: 0.95;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     main {
@@ -74,12 +74,19 @@
       border: 1px solid #f3e4d8;
       border-radius: 18px;
       padding: 28px;
-      box-shadow: 0 12px 35px #7c390f12;
+      box-shadow: 0 12px 35px #00000024;
     }
 
     h1 {
       margin: 0 0 8px;
       font-size: 27px;
+    }
+
+    h2 {
+      margin: 28px 0 14px;
+      font-size: 19px;
+      padding-top: 20px;
+      border-top: 1px solid #f0e6de;
     }
 
     .intro {
@@ -89,21 +96,22 @@
     }
 
     .field {
-      margin: 20px 0;
+      margin: 18px 0;
     }
 
     label {
       display: block;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
       font-weight: 700;
+      font-size: 15px;
     }
 
     select {
       width: 100%;
       border: 1px solid #d9d9d9;
       border-radius: 10px;
-      padding: 14px 13px;
-      font-size: 16px;
+      padding: 13px;
+      font-size: 15px;
       background: white;
       color: var(--ink);
     }
@@ -128,7 +136,36 @@
     input[type="range"] {
       width: 100%;
       accent-color: var(--orange);
-      margin-top: 12px;
+      margin-top: 10px;
+    }
+
+    .radio-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #d9d9d9;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .radio-option:has(input:checked) {
+      border-color: var(--orange);
+      background: #fff5ed;
+      color: var(--orange-dark);
+    }
+
+    .radio-option input {
+      accent-color: var(--orange);
     }
 
     .result {
@@ -181,6 +218,14 @@
       transform: translateY(1px);
     }
 
+    .error-msg {
+      color: #c0392b;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: none;
+    }
+
     .disclaimer {
       margin: 18px 0 0;
       color: #777;
@@ -191,8 +236,9 @@
     footer {
       text-align: center;
       padding: 0 18px 28px;
-      color: #777;
+      color: #ffffff;
       font-size: 12px;
+      opacity: 0.9;
     }
 
     @media (max-width: 520px) {
@@ -206,6 +252,10 @@
 
       .tagline {
         display: none;
+      }
+
+      .radio-group {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -228,19 +278,13 @@
       </h1>
 
       <p class="intro">
-        Escolha o valor e o prazo para obter uma estimativa
-        da prestação em meticais.
+        Escolha o valor, o prazo e responda ao breve questionário abaixo para continuar.
       </p>
 
       <div class="field">
         <div class="range-line">
-          <label for="loanAmount">
-            Valor do empréstimo
-          </label>
-
-          <span class="range-value" id="amountLabel">
-            5.000 MT
-          </span>
+          <label for="loanAmount">Valor do empréstimo</label>
+          <span class="range-value" id="amountLabel">5.000 MT</span>
         </div>
 
         <input
@@ -254,10 +298,7 @@
       </div>
 
       <div class="field">
-        <label for="loanTerm">
-          Prazo de pagamento
-        </label>
-
+        <label for="loanTerm">Prazo de pagamento</label>
         <select id="loanTerm">
           <option value="3">3 meses</option>
           <option value="6" selected>6 meses</option>
@@ -267,12 +308,8 @@
       </div>
 
       <div class="result" aria-live="polite">
-
         <small>Prestação mensal estimada</small>
-
-        <div class="amount" id="monthlyPayment">
-          — MT
-        </div>
+        <div class="amount" id="monthlyPayment">— MT</div>
 
         <div class="details">
           <span>Total estimado</span>
@@ -283,11 +320,62 @@
           <span>Juros anuais usados nesta simulação</span>
           <strong>8% (ilustrativo)</strong>
         </div>
+      </div>
 
+      <!-- Questionário -->
+      <h2>Questionário Rápido</h2>
+
+      <div class="field">
+        <label for="loanPurpose">1. Qual é a finalidade do empréstimo?</label>
+        <select id="loanPurpose">
+          <option value="" disabled selected>Selecione uma opção...</option>
+          <option value="Negócio / Comércio">Negócio / Comércio</option>
+          <option value="Educação">Educação</option>
+          <option value="Saúde">Saúde</option>
+          <option value="Despesas Pessoais">Despesas Pessoais</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>2. Qual é a sua situação profissional?</label>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="employment" value="Trabalhador por conta própria">
+            Conta própria
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="employment" value="Assalariado">
+            Assalariado
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="employment" value="Estudante">
+            Estudante
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="employment" value="Outro">
+            Outro
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="incomeRange">3. Qual é o seu rendimento mensal aproximado?</label>
+        <select id="incomeRange">
+          <option value="" disabled selected>Selecione uma faixa...</option>
+          <option value="Abaixo de 10.000 MT">Abaixo de 10.000 MT</option>
+          <option value="10.000 MT - 25.000 MT">10.000 MT - 25.000 MT</option>
+          <option value="25.000 MT - 50.000 MT">25.000 MT - 50.000 MT</option>
+          <option value="Acima de 50.000 MT">Acima de 50.000 MT</option>
+        </select>
+      </div>
+
+      <div id="formError" class="error-msg">
+        Por favor, responda a todas as perguntas do questionário antes de continuar.
       </div>
 
       <button id="continueButton" type="button">
-        Continuar
+        Continuar para Verificação
       </button>
 
       <p class="disclaimer">
@@ -308,16 +396,15 @@
   <script>
     const amountInput = document.getElementById("loanAmount");
     const termInput = document.getElementById("loanTerm");
-
     const amountLabel = document.getElementById("amountLabel");
     const monthlyPayment = document.getElementById("monthlyPayment");
     const totalPayment = document.getElementById("totalPayment");
+    const formError = document.getElementById("formError");
 
     const formatter = new Intl.NumberFormat("pt-MZ", {
       maximumFractionDigits: 0
     });
 
-    // Taxa hipotética, apenas para demonstração.
     const annualRate = 0.08;
 
     function formatMZN(value) {
@@ -327,7 +414,6 @@
     function updateEstimate() {
       const principal = Number(amountInput.value);
       const months = Number(termInput.value);
-
       const monthlyRate = annualRate / 12;
 
       const payment = monthlyRate === 0
@@ -336,39 +422,32 @@
           (1 - Math.pow(1 + monthlyRate, -months));
 
       amountLabel.textContent = formatMZN(principal);
-
-      monthlyPayment.textContent = formatMZN(payment);
-
-      totalPayment.textContent = formatMZN(
-        payment * months
-      );
-    }
-
-    amountInput.addEventListener("input", updateEstimate);
-
-    termInput.addEventListener("change", updateEstimate);
-
-    document
-      .getElementById("continueButton")
-      .addEventListener("click", function() {
-
-        const amount = Number(amountInput.value);
-        const months = Number(termInput.value);
-
-        const params = new URLSearchParams({
-          amount: String(amount),
-          months: String(months)
-        });
-
-        window.location.href =
-          "verification.html?" + params.toString();
-      });
-
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-
-    updateEstimate();
-  </script>
-
-</body>
-</html>
+monthlyPayment.textContent = formatMZN(payment);
+totalPayment.textContent = formatMZN(payment * months);
+}
+amountInput.addEventListener("input", updateEstimate);
+termInput.addEventListener("change", updateEstimate);
+document
+.getElementById("continueButton")
+.addEventListener("click", function() {
+const purpose = document.getElementById("loanPurpose").value;
+const employmentEl = document.querySelector('input[name="employment"]:checked');
+const income = document.getElementById("incomeRange").value;
+if (!purpose || !employmentEl || !income) {
+formError.style.display = "block";
+return;
+}
+formError.style.display = "none";
+const amount = Number(amountInput.value);
+const months = Number(termInput.value);
+const params = new URLSearchParams({
+amount: String(amount),
+months: String(months),
+purpose: purpose,
+employment: employmentEl.value,
+income: income
+});
+window.location.href = "verification.html?" + params.toString();
+});
+document.getElementById("year").textContent = new Date().getFullYear();
+updateEstimate();
