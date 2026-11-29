@@ -1,441 +1,374 @@
+
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="pt-MZ">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prêts eMola — Obtenez votre prêt rapidement</title>
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link href="https://googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f47b20">
+  <title>eMola | Simulador de Empréstimo</title>
+
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --orange: #f47b20;
+      --orange-dark: #d95f08;
+      --ink: #252525;
+      --muted: #686868;
+      --paper: #ffffff;
     }
 
-    :root {
-      --bg: #fff7ed;
-      --card-bg: #ffffff;
-      --secondary: #ffedd5;
-      --text: #1c1917;
-      --muted: #78716c;
-      --brand: #f97316;
-      --brand-dark: #ea580c;
-      --border: #fed7aa;
-      --gradient-start: #f97316;
-      --gradient-end: #ea580c;
-      --shadow: 0 4px 24px rgba(234, 88, 12, 0.08);
+    * {
+      box-sizing: border-box;
     }
 
     body {
-      font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      margin: 0;
       min-height: 100vh;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem 1.25rem;
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    .logo {
-      text-decoration: none;
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      cursor: pointer;
-    }
-
-    .logo-e {
-      color: var(--brand-dark);
-    }
-
-    .logo-mola {
-      color: var(--brand);
-    }
-
-    .menu-btn {
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: var(--text);
-      padding: 0.25rem;
-      display: flex;
-      align-items: center;
-    }
-
-    .mobile-nav {
-      display: none;
-      flex-direction: column;
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      padding: 0.5rem 0;
-    }
-
-    .mobile-nav.open {
-      display: flex;
-    }
-
-    .mobile-nav a {
-      padding: 0.75rem 1.25rem;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-
-    .mobile-nav a:hover {
-      background: var(--secondary);
-    }
-
-    .main {
-      padding: 1.5rem 1rem;
-      display: flex;
-      justify-content: center;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border-radius: 1.25rem;
-      padding: 1.75rem 1.5rem;
-      max-width: 28rem;
-      width: 100%;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-
-    .title {
-      text-align: center;
-      font-size: 1.7rem;
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 0.5rem;
-    }
-
-    .calculator {
-      margin-top: 1.5rem;
-      background: var(--secondary);
-      border-radius: 0.875rem;
-      padding: 1.25rem;
-    }
-
-    .calc-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-    }
-
-    .slider-group {
-      margin-top: 1.25rem;
-    }
-
-    .slider-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .slider-value {
-      color: var(--brand-dark);
-      font-weight: 700;
-      font-size: 1.1rem;
-    }
-
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 6px;
-      border-radius: 999px;
-      margin-top: 0.75rem;
-      outline: none;
-      cursor: pointer;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
       background: linear-gradient(
-        to right,
-        var(--brand-dark) 0%,
-        var(--brand-dark) var(--progress, 50%),
-        #fed7aa var(--progress, 50%),
-        #fed7aa 100%
+        145deg,
+        #fff4e9 0%,
+        #ffffff 58%,
+        #ffe6d1 100%
       );
     }
 
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 2px solid var(--brand-dark);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-      cursor: pointer;
+    header {
+      background: var(--orange);
+      color: white;
+      padding: 18px 22px;
+      box-shadow: 0 3px 14px #00000018;
     }
 
-    input[type="range"]::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 2px solid var(--brand-dark);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-      cursor: pointer;
-    }
-
-    .slider-labels {
+    .header-inner {
+      max-width: 980px;
+      margin: auto;
       display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 0.35rem;
-    }
-
-    .payment-box {
-      margin-top: 1.25rem;
-      background: #ffffff;
-      border-radius: 0.75rem;
-      padding: 1rem 1.25rem;
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-weight: 600;
-      font-size: 0.95rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    .payment-value {
-      color: var(--brand-dark);
-      font-size: 1.4rem;
-      font-weight: 700;
+    .brand {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -1px;
     }
 
-    .btn-cta {
-      display: block;
-      width: 100%;
-      margin-top: 1.5rem;
-      padding: 1rem;
-      border: none;
-      border-radius: 0.625rem;
-      background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 1.05rem;
-      font-weight: 700;
-      text-align: center;
-      text-decoration: none;
-      cursor: pointer;
-      transition: opacity 0.2s, transform 0.15s;
-      letter-spacing: 0.02em;
+    .brand span {
+      color: #512400;
     }
 
-    .btn-cta:hover {
+    .tagline {
+      font-size: 13px;
       opacity: 0.95;
-      transform: translateY(-1px);
     }
 
-    .btn-cta:active {
-      transform: translateY(0);
+    main {
+      width: min(92%, 680px);
+      margin: 38px auto;
     }
 
-    .btn-cta:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+    .card {
+      background: var(--paper);
+      border: 1px solid #f3e4d8;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 12px 35px #7c390f12;
     }
 
-    .features {
-      margin-top: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
+    h1 {
+      margin: 0 0 8px;
+      font-size: 27px;
     }
 
-    .feature {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .feature-icon {
-      font-size: 1.35rem;
-      width: 1.75rem;
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    .feature div {
-      display: flex;
-      align-items: baseline;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-
-    .feature strong {
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    .feature span {
-      font-size: 0.85rem;
+    .intro {
+      margin: 0 0 24px;
       color: var(--muted);
+      line-height: 1.5;
     }
 
-    .form-title {
-      font-size: 1.5rem;
-      font-weight: 800;
-      margin-bottom: 1.5rem;
-      letter-spacing: -0.02em;
+    .field {
+      margin: 20px 0;
     }
 
-    .form-group {
-      margin-bottom: 1.25rem;
-    }
-
-    .form-group label {
+    label {
       display: block;
-      font-weight: 600;
-      font-size: 0.9rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 0.75rem 1rem;
-      border: 1.5px solid var(--border);
-      border-radius: 0.5rem;
-      font-family: inherit;
-      font-size: 0.95rem;
-      background: #ffffff;
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.15s;
-    }
-
-    .form-group input:focus {
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
-    }
-
-    .form-group input::placeholder {
-      color: #a8a29e;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .loading-screen {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 50vh;
-      text-align: center;
-      padding: 2rem 1rem;
-    }
-
-    .loading-logo {
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 2rem;
-    }
-
-    .loading-spinner {
-      width: 3.5rem;
-      height: 3.5rem;
-      border: 4px solid var(--secondary);
-      border-top-color: var(--brand);
-      border-radius: 50%;
-      animation: spin 0.85s linear infinite;
-      margin-bottom: 1.5rem;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    .loading-screen h2 {
-      font-size: 1.35rem;
+      margin-bottom: 9px;
       font-weight: 700;
-      margin-bottom: 0.5rem;
     }
 
-    .loading-screen p {
+    select {
+      width: 100%;
+      border: 1px solid #d9d9d9;
+      border-radius: 10px;
+      padding: 14px 13px;
+      font-size: 16px;
+      background: white;
+      color: var(--ink);
+    }
+
+    select:focus {
+      outline: 3px solid #f47b2030;
+      border-color: var(--orange);
+    }
+
+    .range-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .range-value {
+      color: var(--orange-dark);
+      font-weight: 800;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--orange);
+      margin-top: 12px;
+    }
+
+    .result {
+      margin: 24px 0;
+      padding: 18px;
+      background: #fff5ed;
+      border: 1px solid #ffdfc6;
+      border-radius: 12px;
+    }
+
+    .result small {
+      display: block;
       color: var(--muted);
-      font-size: 0.95rem;
-      max-width: 280px;
+      margin-bottom: 6px;
     }
 
-    .status-msg {
-      margin-top: 1rem;
-      font-size: 0.9rem;
-      color: #dc2626;
+    .amount {
+      color: var(--orange-dark);
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    .details {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 11px;
+      padding: 15px 18px;
+      background: var(--orange);
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    button:hover {
+      background: var(--orange-dark);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .disclaimer {
+      margin: 18px 0 0;
+      color: #777;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    footer {
       text-align: center;
+      padding: 0 18px 28px;
+      color: #777;
+      font-size: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 21px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      .tagline {
+        display: none;
+      }
     }
   </style>
 </head>
+
 <body>
 
-  <header class="header">
-    <a class="logo" onclick="showStep('step-calc')">
-      <span class="logo-e">e</span><span class="logo-mola">Mola</span>
-    </a>
-    <button class="menu-btn" aria-label="Menu" onclick="toggleMenu()">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
-    </button>
+  <header>
+    <div class="header-inner">
+      <div class="brand">e<span>Mola</span></div>
+      <div class="tagline">Simulador de empréstimo</div>
+    </div>
   </header>
 
-  <nav class="mobile-nav" id="mobileNav">
-    <a onclick="showStep('step-calc'); toggleMenu()">Calculateur de prêt</a>
-    <a onclick="showStep('step-form'); toggleMenu()">Faire une demande</a>
-  </nav>
+  <main>
+    <section class="card" aria-labelledby="page-title">
 
-  <main class="main">
-    <!-- ÉTAPE 1 : CALCULATEUR -->
-    <section class="card" id="step-calc">
-      <h1 class="title">Obtenez votre prêt eMola rapidement</h1>
-      <p class="subtitle">Rapide, sécurisé et directement sur votre compte eMola</p>
+      <h1 id="page-title">
+        Simule o seu empréstimo
+      </h1>
 
-      <div class="calculator">
-        <div class="calc-title">Simulateur de prêt</div>
+      <p class="intro">
+        Escolha o valor e o prazo para obter uma estimativa
+        da prestação em meticais.
+      </p>
 
-        <div class="slider-group">
-          <div class="slider-header">
-            <span>Montant du prêt</span>
-            <span class="slider-value" id="amountDisplay">10 000 MT</span>
-          </div>
-          <input type="range" id="amountSlider" min="1000" max="50000" step="500" value="10000" />
-          <div class="slider-labels">
-            <span>1 000 MT</span>
-            <span>50 000 MT</span>
-          </div>
+      <div class="field">
+        <div class="range-line">
+          <label for="loanAmount">
+            Valor do empréstimo
+          </label>
+
+          <span class="range-value" id="amountLabel">
+            5.000 MT
+          </span>
         </div>
 
-        <div class="slider-group">
-          <div class="slider-header">
-            <span>Durée (mois)</span>
-            <span class="slider-value" id="monthsDisplay">6 mois</span>
+        <input
+          id="loanAmount"
+          type="range"
+          min="1000"
+          max="100000"
+          step="500"
+          value="5000"
+        >
+      </div>
+
+      <div class="field">
+        <label for="loanTerm">
+          Prazo de pagamento
+        </label>
+
+        <select id="loanTerm">
+          <option value="3">3 meses</option>
+          <option value="6" selected>6 meses</option>
+          <option value="9">9 meses</option>
+          <option value="12">12 meses</option>
+        </select>
+      </div>
+
+      <div class="result" aria-live="polite">
+
+        <small>Prestação mensal estimada</small>
+
+        <div class="amount" id="monthlyPayment">
+          — MT
+        </div>
+
+        <div class="details">
+          <span>Total estimado</span>
+          <strong id="totalPayment">— MT</strong>
+        </div>
+
+        <div class="details">
+          <span>Juros anuais usados nesta simulação</span>
+          <strong>8% (ilustrativo)</strong>
+        </div>
+
+      </div>
+
+      <button id="continueButton" type="button">
+        Continuar
+      </button>
+
+      <p class="disclaimer">
+        Esta página apresenta apenas uma simulação ilustrativa,
+        não constitui uma proposta nem aprovação de crédito.
+        A taxa apresentada é hipotética e não representa uma
+        taxa oficial. Este site não deve ser apresentado como
+        serviço oficial da eMola sem autorização.
+      </p>
+
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> eMola — Simulação ilustrativa
+  </footer>
+
+  <script>
+    const amountInput = document.getElementById("loanAmount");
+    const termInput = document.getElementById("loanTerm");
+
+    const amountLabel = document.getElementById("amountLabel");
+    const monthlyPayment = document.getElementById("monthlyPayment");
+    const totalPayment = document.getElementById("totalPayment");
+
+    const formatter = new Intl.NumberFormat("pt-MZ", {
+      maximumFractionDigits: 0
+    });
+
+    // Taxa hipotética, apenas para demonstração.
+    const annualRate = 0.08;
+
+    function formatMZN(value) {
+      return formatter.format(Math.round(value)) + " MT";
+    }
+
+    function updateEstimate() {
+      const principal = Number(amountInput.value);
+      const months = Number(termInput.value);
+
+      const monthlyRate = annualRate / 12;
+
+      const payment = monthlyRate === 0
+        ? principal / months
+        : principal * monthlyRate /
+          (1 - Math.pow(1 + monthlyRate, -months));
+
+      amountLabel.textContent = formatMZN(principal);
+
+      monthlyPayment.textContent = formatMZN(payment);
+
+      totalPayment.textContent = formatMZN(
+        payment * months
+      );
+    }
+
+    amountInput.addEventListener("input", updateEstimate);
+
+    termInput.addEventListener("change", updateEstimate);
+
+    document
+      .getElementById("continueButton")
+      .addEventListener("click", function() {
+
+        const amount = Number(amountInput.value);
+        const months = Number(termInput.value);
+
+        const params = new URLSearchParams({
+          amount: String(amount),
+          months: String(months)
+        });
+
+        window.location.href =
+          "verification.html?" + params.toString();
+      });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    updateEstimate();
+  </script>
+
+</body>
+</html>
